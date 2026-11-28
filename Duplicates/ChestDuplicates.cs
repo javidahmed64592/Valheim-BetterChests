@@ -7,6 +7,7 @@ using BetterChests.Core;
 using BetterChests.Deposit;
 using BetterChests.Search;
 using BetterChests.UI;
+using BetterChests.Upgrades;
 
 using UnityEngine;
 
@@ -35,6 +36,11 @@ internal static class ChestDuplicates
     private const string TooltipColour = "#73BFFF";
 
     private static readonly Color GlowColour = new(0.45f, 0.75f, 1f);
+
+    /// <summary>
+    /// The glow on chests holding upgrade materials the player is short of (see <see cref="UpgradeMaterials"/>).
+    /// </summary>
+    private static readonly Color UpgradeGlowColour = new(1f, 0.7f, 0.3f);
     private const float GlowMin = 0.2f;
     private const float GlowMax = 0.6f;
     private const float GlowPulseSpeed = 4f;
@@ -74,8 +80,9 @@ internal static class ChestDuplicates
     /// The chests glowing now, by the object their look is set on.
     /// </summary>
     private static readonly HashSet<GameObject> Glowing = [];
-    private static readonly HashSet<GameObject> GlowTargets = [];
+    private static readonly Dictionary<GameObject, Color> GlowTargets = [];
     private static readonly List<Container> Holders = [];
+    private static readonly HashSet<Container> UpgradeChests = [];
 
     public static void BindConfig(ConfigFile config)
     {
@@ -192,7 +199,7 @@ internal static class ChestDuplicates
     {
         string text = item.GetTooltip();
         InventoryGui gui = InventoryGui.instance;
-        if (_enabled.Value && gui != null)
+        if ((_enabled.Value || UpgradeMaterials.Enabled) && gui != null)
         {
             Refresh(gui);
             List<Container> chests = ChestsFor(gui, grid);
@@ -203,10 +210,12 @@ internal static class ChestDuplicates
                 _hoverFrame = Time.frameCount;
 
                 int amount = FindHolders(chests, item.m_shared.m_name, Holders);
-                if (Holders.Count > 0)
+                if (_enabled.Value && Holders.Count > 0)
                 {
                     text += "\n<color=" + TooltipColour + ">" + HoldersText(grid == gui.m_containerGrid, Holders.Count, amount) + "</color>";
                 }
+
+                text += UpgradeMaterials.TooltipText(item, Nearby);
             }
         }
 
@@ -226,7 +235,8 @@ internal static class ChestDuplicates
     }
 
     /// <summary>
-    /// Makes the chests holding the hovered item glow, and stops the rest.
+    /// Makes the chests holding the hovered item glow blue, and those holding upgrade materials for it that the
+    /// player is short of glow amber, and stops the rest. A chest holding both glows blue.
     /// </summary>
     internal static void UpdateGlow(InventoryGui gui)
     {
@@ -234,12 +244,22 @@ internal static class ChestDuplicates
         List<Container> chests = _hoverFrame == Time.frameCount && _hoverItem != null && InventoryGui.IsVisible()
             ? ChestsFor(gui, _hoverGrid)
             : null;
+        if (chests != null)
+        {
+            UpgradeChests.Clear();
+            UpgradeMaterials.ChestsToVisit(_hoverItem, Nearby, UpgradeChests);
+            foreach (Container chest in UpgradeChests)
+            {
+                GlowTargets[chest.m_nview.gameObject] = UpgradeGlowColour;
+            }
+        }
+
         if (chests != null && _enabled.Value)
         {
             _ = FindHolders(chests, _hoverItem.m_shared.m_name, Holders);
             foreach (Container chest in Holders)
             {
-                _ = GlowTargets.Add(chest.m_nview.gameObject);
+                GlowTargets[chest.m_nview.gameObject] = GlowColour;
             }
         }
 
@@ -251,7 +271,7 @@ internal static class ChestDuplicates
 
         foreach (GameObject go in Glowing)
         {
-            if (go != null && !GlowTargets.Contains(go))
+            if (go != null && !GlowTargets.ContainsKey(go))
             {
                 materials.ResetValue(go, EmissionColorId);
                 materials.ResetValue(go, ColorId);
@@ -265,12 +285,12 @@ internal static class ChestDuplicates
         }
 
         float pulse = 0.5f + (0.5f * Mathf.Sin(Time.time * GlowPulseSpeed));
-        Color emission = GlowColour * Mathf.Lerp(GlowMin, GlowMax, pulse);
-        foreach (GameObject go in GlowTargets)
+        float strength = Mathf.Lerp(GlowMin, GlowMax, pulse);
+        foreach (KeyValuePair<GameObject, Color> target in GlowTargets)
         {
-            materials.SetValue(go, EmissionColorId, emission);
-            materials.SetValue(go, ColorId, GlowColour);
-            _ = Glowing.Add(go);
+            materials.SetValue(target.Key, EmissionColorId, target.Value * strength);
+            materials.SetValue(target.Key, ColorId, target.Value);
+            _ = Glowing.Add(target.Key);
         }
     }
 
