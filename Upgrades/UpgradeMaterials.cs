@@ -130,7 +130,8 @@ internal static class UpgradeMaterials
 
         foreach (Piece.Requirement requirement in recipe.m_resources)
         {
-            int need = requirement.m_resItem != null ? requirement.GetAmount(quality) : 0;
+            // Idols (upgrader resources) are only used at the upgrader, not at a bench, which leaves them out too.
+            int need = requirement.m_resItem != null && !requirement.m_upgraderResource ? requirement.GetAmount(quality) : 0;
             if (need > 0)
             {
                 Materials.Add(new Material(requirement.m_resItem.m_itemData.m_shared.m_name, need));
