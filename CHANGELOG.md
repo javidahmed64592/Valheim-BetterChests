@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Upgrade materials in tooltips:** hovering over an item you can upgrade lists what its next quality level takes and where, with how many of each you carry and how many nearby chests hold. Chests holding what you're short of glow amber. Turn it off with `Show Upgrade Materials`.
+
 ## 1.0.0
 
 - First stable release.

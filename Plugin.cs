@@ -9,6 +9,7 @@ using BetterChests.Keys;
 using BetterChests.Search;
 using BetterChests.Sorting;
 using BetterChests.UI;
+using BetterChests.Upgrades;
 
 using HarmonyLib;
 
@@ -69,6 +70,7 @@ public class BetterChestsPlugin : BaseUnityPlugin
 
         AutoDeposit.BindConfig(Config);
         ChestDuplicates.BindConfig(Config);
+        UpgradeMaterials.BindConfig(Config);
         ChestKeys.BindConfig(Config);
         Translations.Load();
 

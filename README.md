@@ -78,6 +78,13 @@ Hovering over an item in your inventory does the same for every chest group with
 
 ![Duplicate Highlight](https://github.com/javidahmed64592/Valheim-BetterChests/raw/main/images/duplicates_2.png)
 
+### Upgrade Materials
+
+Hovering over an item you can upgrade lists what its next quality level takes in the tooltip, and where it's made.
+Each material shows how many you carry and how many the nearby chests hold: green when you carry enough, amber when the chests make up the rest, and red when there isn't enough nearby.
+The chests holding a material you're short of glow amber, so you can collect everything before heading to the workbench.
+It only shows for recipes you know, and turns off with `Show Upgrade Materials`.
+
 ### Split Stack
 
 The split stack dialog (Shift + click a stack) gets **-** and **+** buttons either side of the slider to change the amount by one, and so does the mouse wheel.
