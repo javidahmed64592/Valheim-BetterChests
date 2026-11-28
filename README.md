@@ -85,6 +85,8 @@ Each material shows how many you carry and how many the nearby chests hold: gree
 The chests holding a material you're short of glow amber, so you can collect everything before heading to the workbench.
 It only shows for recipes you know, and turns off with `Show Upgrade Materials`.
 
+![Upgrade Materials](https://github.com/javidahmed64592/Valheim-BetterChests/raw/main/images/upgrade_materials_chest_highlight.png)
+
 ### Split Stack
 
 The split stack dialog (Shift + click a stack) gets **-** and **+** buttons either side of the slider to change the amount by one, and so does the mouse wheel.
