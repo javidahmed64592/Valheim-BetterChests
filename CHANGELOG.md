@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The mod's safety net for game updates no longer wraps the game's item and prefab startup methods, which Jotunn tracks; doing so could drop the game to a few frames a second. Nothing changes in play.
+
 ## 1.1.0
 
 - **Upgrade materials in tooltips:** hovering over an item you can upgrade lists what its next quality level takes and where, with how many of each you carry and how many nearby chests hold. Chests holding what you're short of glow amber. Turn it off with `Show Upgrade Materials`.
