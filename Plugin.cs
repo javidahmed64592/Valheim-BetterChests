@@ -21,12 +21,12 @@ using UnityEngine;
 
 namespace BetterChests;
 
-[BepInPlugin(PluginGuid, PluginName, PluginVersion)]
+[BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 [BepInDependency(Jotunn.Main.ModGuid)]
 [NetworkCompatibility(CompatibilityLevel.NotEnforced, VersionStrictness.None)]
 public class BetterChestsPlugin : BaseUnityPlugin
 {
-    public const string PluginGuid = "javidahmed64592.betterchests";
+    public const string PluginGUID = "javidahmed64592.betterchests";
     public const string PluginName = "Better Chests";
     public const string PluginVersion = "1.1.1";
 
@@ -74,7 +74,7 @@ public class BetterChestsPlugin : BaseUnityPlugin
         ChestKeys.BindConfig(Config);
         Translations.Load();
 
-        _harmony = new Harmony(PluginGuid);
+        _harmony = new Harmony(PluginGUID);
         if (!SafePatcher.PatchAll(_harmony, Config, Logger))
         {
             return;
@@ -110,7 +110,7 @@ public class BetterChestsPlugin : BaseUnityPlugin
     /// <summary>Registered so the key shows up as a key binding in Jotunn's Mod Settings menu.</summary>
     private static void Register(ConfigEntry<KeyCode> entry, string buttonName)
     {
-        InputManager.Instance.AddButton(PluginGuid, new ButtonConfig
+        InputManager.Instance.AddButton(PluginGUID, new ButtonConfig
         {
             Name = "BetterChests_" + buttonName,
             Config = entry
