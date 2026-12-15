@@ -28,7 +28,7 @@ public class BetterChestsPlugin : BaseUnityPlugin
 {
     public const string PluginGUID = "javidahmed64592.betterchests";
     public const string PluginName = "Better Chests";
-    public const string PluginVersion = "1.1.1";
+    public const string PluginVersion = "1.2.0";
 
     internal static ManualLogSource _log;
 
